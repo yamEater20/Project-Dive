@@ -31,7 +31,7 @@ public class PlayerWaterInteraction : MonoBehaviour
         filter.useLayerMask = true;
 
         var contacts = new List<Collider2D>();
-        int collisions = _collider.OverlapCollider(filter, contacts);
+        int collisions = _collider.Overlap(filter, contacts);
         _inWater = collisions > 0;
 
         if (prevInWater != _inWater)

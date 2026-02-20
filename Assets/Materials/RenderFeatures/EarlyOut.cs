@@ -34,8 +34,8 @@ public class EarlyOut : ScriptableRendererFeature
                 context.ExecuteCommandBuffer(cmd);
                 cmd.Clear();
 
-                cmd.Blit(renderer.cameraColorTarget, rt); // from the Frame Debugger, this operation actually sets the target of the entire buffer
-                cmd.SetRenderTarget(renderer.cameraColorTarget); // this cleans up the target change... BUT it assumes the original target is camera color
+                cmd.Blit(renderer.cameraColorTargetHandle, rt); // from the Frame Debugger, this operation actually sets the target of the entire buffer
+                cmd.SetRenderTarget(renderer.cameraColorTargetHandle); // this cleans up the target change... BUT it assumes the original target is camera color
             }
 
             context.ExecuteCommandBuffer(cmd);
